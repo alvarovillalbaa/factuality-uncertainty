@@ -1,5 +1,9 @@
 # Factuality and uncertainty
 
+<!-- project-family:start -->
+> **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** AI
+<!-- project-family:end -->
+
 Last updated: 2026-10-31
 
 AI-02 provides local claim verification, separate numeric checks, evidence
