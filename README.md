@@ -1,5 +1,9 @@
 # Factuality and uncertainty
 
+<!-- project-family:start -->
+> **Project family:** [Engineering Research](https://github.com/alvarovillalbaa#engineering-research) · **Area:** AI
+<!-- project-family:end -->
+
 Last updated: 2026-10-31
 
 AI-02 provides local claim verification, separate numeric checks, evidence
@@ -15,6 +19,11 @@ docs/specs/. Scope decisions and release evidence live in docs/.
 The library exports `verify(claims, evidence, policy, calibrator=None)` and
 `select(results, risk_policy)`. The CLI reads JSON only and emits FND-01
 artifact envelopes with hashed local payloads. See [input contracts](docs/references/contracts.md).
+
+**Known numerical limitation in 0.1.0.** Decimal rounding can make unequal
+quantities compare as equal at zero tolerance. Use the original implementation
+for replay and exploration. Verify exact numerical decisions independently.
+See the [example and affected checks](docs/references/contracts.md#decimal-precision).
 
 Use Python 3.11+ with FND-01 0.1.0 and its validator dependencies available.
 For a source checkout with research-contracts alongside it:
@@ -39,6 +48,10 @@ PYTHONPATH=src:../research-contracts/src python scripts/verify_release.py \
   --contracts-repo ../research-contracts --receipt /tmp/ai02-source-export.json
 git diff --check
 ```
+
+Use Python 3.12.14 for the exact archived study replay. Python 3.11.8 agreed
+with the archived row results and differed in 12 aggregate calibration errors
+by at most `2.78e-17` in a verification run.
 
 The [provisional report](reports/research.md) covers 6,480 final rows and
 720 corrected pilot rows. [Release evidence](docs/release.md) maps requirements

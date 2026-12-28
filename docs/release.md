@@ -13,7 +13,7 @@ was inferred.
 | R01, T01: claim identity/schema | schema.py; exact span/canonical-text checks; conjunction fixture | Implemented for supplied typed claims; arbitrary prose decomposition unavailable |
 | R02: four evidence states | verification.py; all fifteen known-case unit assertions; complete row payloads | Implemented |
 | R03: provenance | Raw source hash, version, quote, publication/as-of/retrieval, quality, license and scope on every citation | Implemented for local typed sources |
-| R04, T03: units/bounds/arithmetic/time | numeric.py; conversion, dimensions, denominator, tolerance, assumption and date fixtures | Implemented within allowlisted dimensions |
+| R04, T03: units/bounds/arithmetic/time | numeric.py; conversion, dimensions, denominator, tolerance, assumption and date fixtures | Covers the declared fixtures. [Decimal precision](references/contracts.md#decimal-precision) can cause false positives for exact comparisons. |
 | R05: distinct confidence | question calibration with explicit event/scope; claim probability unavailable; unit assertions | Implemented |
 | R06: abstention/escalation | select; explicit reasons/evidence requirements; main test 120 abstentions and 144 reviews | Implemented |
 | R07: conflicting evidence | Both sources retained; strict selection escalates; no-conflict ablation remains visibly unsafe | Implemented |
@@ -26,7 +26,7 @@ was inferred.
 | T09: standalone library/CLI | Public API, project entry point, examples, isolated source CLI/checks, draft PR #1 | Source execution and publication proven; fresh installation not run |
 | T10: report/limitations | reports/research.md, complete analysis and provenance, FND-01 exports | Provisional conclusion; full research release remains open |
 | G01: support or evidence absence | Main verdict citations or explicit exclusion/absence reasons; scope leak negative fixture | Proven in bounded fixtures |
-| G02: deliberate quantity/time failures | Unit tests and exact deterministic main replay | Proven in declared dimensions |
+| G02: deliberate quantity/time failures | Unit tests and deterministic main replay | The declared tests pass. Zero-tolerance comparisons have a reproduced false positive. |
 | G04: abstention/completeness/conflicts/shift | Full analysis, risk curves, both claim/question denominators and shifted-source false answers | Present, provisional design labels |
 | G05: reproducible full conclusion | source-export-final.json, reports/research.md, immutable inputs and original outcomes | Provisional replay passes; independent evidence and remaining source tracks prevent full completion |
 
@@ -53,3 +53,12 @@ engineering-reference track remains a separately gated empirical extension.
 Output schema and figure generation were added after the main run as validation
 and reporting artifacts. Frozen computational inputs and original outcomes were
 not changed.
+
+## 2026-12-28 main integration review
+
+The software and archived study remain a provisional synthetic release. This
+review reproduced the [Decimal precision limitation](references/contracts.md#decimal-precision)
+against the published code. Python 3.11.8 reproduced the row decisions but
+produced 12 aggregate calibration errors that differed from the archive by
+at most `2.78e-17`. Use the archived Python 3.12.14 version for exact replay.
+The annotation and engineering-reference review gates remain pending.

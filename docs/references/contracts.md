@@ -30,6 +30,17 @@ dimension errors, zero division, inconsistent bounds, missing assumptions and
 claim tolerances exceeding the source tolerance fail explicitly. Source bounds
 are in canonical base units. This is no general symbolic algebra or physics check.
 
+### Decimal precision
+
+Version 0.1.0 performs unit normalization under the caller's Decimal context.
+At the default precision of 28, a claim of `100000000000000000000000000001 Wh`
+against evidence of `100000000000000000000000000000 Wh` can receive `supported`
+and `answer` at zero tolerance. At precision 1, the same outcome occurs with
+`11 Wh` against `10 Wh`. These cases were reproduced with the published
+verifier and synthetic evidence. The archived study retains the original
+implementation and outcomes for replay. Verify exact comparisons independently
+before using a verdict that depends on numerical equality.
+
 EvidenceBundle has `version` and `sources`. Each source has unique `source_id`,
 immutable `version`, raw UTF-8 text SHA-256, `text`, `domain`, `access_scope`,
 `quality`, `license`, `published_at`, `as_of`, `retrieved_at`, and typed `facts`.
