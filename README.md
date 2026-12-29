@@ -63,3 +63,5 @@ No fresh installation, hosted CI, real-model, empirical engineering, human audit
 or production proof is claimed. Storage Guard prevented environment installation;
 source replay uses existing dependencies read-only. Publication status is recorded
 in [docs/publication.md](docs/publication.md).
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)
